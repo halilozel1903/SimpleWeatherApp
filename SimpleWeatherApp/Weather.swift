@@ -1,4 +1,4 @@
-import Foundation
+import UIKit
 
 struct Place: Decodable, Sendable {
     let name: String
@@ -39,6 +39,17 @@ struct Condition: Sendable {
         case 71...77, 85, 86: ("Snow", "cloud.snow.fill")
         case 95...99: ("Thunderstorm", "cloud.bolt.rain.fill")
         default: ("Unknown", "questionmark.circle")
+        }
+    }
+
+    /// The colors of the symbol's layers. The multicolor symbols have white clouds, which disappear on a white background.
+    var colors: [UIColor] {
+        switch symbol {
+        case "sun.max.fill": [.systemYellow, .systemYellow]
+        case "cloud.sun.fill": [.systemGray, .systemYellow]
+        case "cloud.fog.fill": [.systemGray, .systemGray]
+        case "cloud.bolt.rain.fill": [.systemGray, .systemYellow, .systemCyan]
+        default: [.systemGray, .systemCyan]
         }
     }
 }
