@@ -4,7 +4,9 @@
 
 The weather of today and tomorrow for any city, written in Swift with UIKit and async/await.
 
-<!-- shots -->
+| Today | Tomorrow |
+| :---: | :---: |
+| <img src="docs/screenshots/today.png" width="220" alt="Today"> | <img src="docs/screenshots/tomorrow.png" width="220" alt="Tomorrow"> |
 
 The screenshots show live data.
 
