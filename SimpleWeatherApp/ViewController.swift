@@ -59,6 +59,9 @@ class ViewController: UIViewController, UITextFieldDelegate {
         dateLabel.text = day.date.formatted(style)
 
         symbolView.image = UIImage(systemName: day.condition.symbol)
+        symbolView.preferredSymbolConfiguration = .init(pointSize: 80).applying(
+            UIImage.SymbolConfiguration(paletteColors: day.condition.colors)
+        )
         conditionLabel.text = day.condition.text
         temperatureLabel.text = format(day.mean)
         rangeLabel.text = "Min \(format(day.min)), max \(format(day.max))"
@@ -103,9 +106,6 @@ class ViewController: UIViewController, UITextFieldDelegate {
         }
 
         symbolView.contentMode = .scaleAspectFit
-        symbolView.preferredSymbolConfiguration = .init(pointSize: 80).applying(
-            UIImage.SymbolConfiguration.preferringMulticolor()
-        )
 
         let stack = UIStackView(arrangedSubviews: [
             cityField, dayControl, placeLabel, dateLabel, symbolView, conditionLabel, temperatureLabel, rangeLabel,
