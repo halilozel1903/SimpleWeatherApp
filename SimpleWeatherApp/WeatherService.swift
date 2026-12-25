@@ -46,9 +46,7 @@ struct WeatherService: Sendable {
         guard let url = components.url else { throw WeatherError.badResponse }
         let (data, response) = try await URLSession.shared.data(from: url)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw WeatherError.badResponse }
-        let decoder = JSONDecoder()
-        decoder.keyDecodingStrategy = .convertFromSnakeCase
-        return try decoder.decode(Response.self, from: data)
+        return try JSONDecoder().decode(Response.self, from: data)
     }
 }
 
@@ -66,10 +64,10 @@ private struct ForecastResponse: Decodable {
 
         private enum CodingKeys: String, CodingKey {
             case time
-            case weatherCode
-            case mean = "temperature2mMean"
-            case min = "temperature2mMin"
-            case max = "temperature2mMax"
+            case weatherCode = "weather_code"
+            case mean = "temperature_2m_mean"
+            case min = "temperature_2m_min"
+            case max = "temperature_2m_max"
         }
     }
 
